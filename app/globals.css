@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design tokens — light and dark are each *selected* palettes (not an
+ * automatic flip). Values come from the validated reference palette in the
+ * dataviz method; charts and UI reference roles, never raw hex.
+ *
+ * Diverging pair (Likert agree<->disagree, sentiment): blue <-> red with a
+ * neutral gray midpoint — polarity encoding per the brief's guidance that
+ * Likert data is an ordered scale (diverging stacked bars), and per the
+ * anti-pattern rule that the midpoint must read as "nothing".
+ */
+:root {
+  --page: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --muted: #898781;
+  --grid: #e1e0d9;
+  --hairline: rgba(11, 11, 11, 0.1);
+  --baseline: #c3c2b7;
+
+  --series-1: #2a78d6; /* categorical slot 1: the instructor's own data */
+  --series-1-soft: #9ec5f4; /* sequential step 200: bands, de-emphasis */
+  --series-1-mid: #5598e7;
+
+  /* diverging: favorable pole / neutral / unfavorable pole.
+     -mid steps sit between strong and soft, for 6/7-point scales. */
+  --diverge-pos: #2a78d6;
+  --diverge-pos-mid: #5897e2;
+  --diverge-pos-soft: #86b6ef;
+  --diverge-mid: #f0efec;
+  --diverge-neg: #e34948;
+  --diverge-neg-mid: #ea7776;
+  --diverge-neg-soft: #f0a5a4;
+
+  --delta-good: #006300;
+  --flag-serious: #ec835a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d0d0d;
+    --surface-1: #1a1a19;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --muted: #898781;
+    --grid: #2c2c2a;
+    --hairline: rgba(255, 255, 255, 0.1);
+    --baseline: #383835;
+
+    --series-1: #3987e5;
+    --series-1-soft: #1c5cab;
+    --series-1-mid: #5598e7;
+
+    --diverge-pos: #3987e5;
+    --diverge-pos-mid: #2b71c8;
+    --diverge-pos-soft: #1c5cab;
+    --diverge-mid: #383835;
+    --diverge-neg: #e66767;
+    --diverge-neg-mid: #bb4e4e;
+    --diverge-neg-soft: #8f3535;
+
+    --delta-good: #0ca30c;
+    --flag-serious: #ec835a;
+  }
+}
+
+body {
+  background: var(--page);
+  color: var(--text-primary);
+}
+
+/* Recessive, hairline chart chrome (marks-and-anatomy: grid is quiet) */
+.recharts-cartesian-grid line {
+  stroke: var(--grid);
+}
